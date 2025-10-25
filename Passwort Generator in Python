@@ -1,0 +1,23 @@
+#Passwort Generator Aufgabenblatt Nummer 3 und Nummer 4
+import string,random
+#User Input
+passLaenge = int(input("Bitte geben Sie die Länge ihres Passwortes ein ( 8 bis 200 Charakters möglich): "))
+# Abfrage ob password die genaue Länge hat also pass > 8 und pass < 200
+länge = True
+
+#Password
+password = ""
+
+#Alle Zeichenkette sodass ich keine doppelt so großes Password habe
+AlleZeichenKetten = AlleZeichenKetten = string.ascii_letters + string.digits
+
+if passLaenge < 8 or passLaenge > 200:
+    länge = False
+
+if länge == False:
+    print("Das Programm wird abgebrochen!")
+else:
+    for i in range(1,passLaenge + 1):
+        password += random.choice(AlleZeichenKetten)
+
+print(f"Hier ist ihr Password: {password}")
